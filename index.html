@@ -51,13 +51,17 @@ footer{text-align:center;color:#65768b;font-size:11px;margin-top:35px}
 #authScreen [hidden]{display:none!important}.pass-wrap{position:relative}.pass-wrap input{padding-right:55px!important}#authScreen #togglePass{position:absolute;right:4px;top:3px;width:44px;height:44px;padding:8px;background:transparent;border:0;color:#8edaff}#authStatus[data-kind="error"]{color:#ff9292;background:#381d28;padding:12px;border-radius:8px}#authStatus[data-kind="success"]{color:#86efac;background:#123326;padding:12px;border-radius:8px}#authSubmit:disabled{opacity:.65;cursor:wait}
 </style><style id="gatao-video-style">
 #gatao-intro{position:fixed;inset:0;background:#000;z-index:2147483647;display:grid;place-items:center;transition:opacity .25s ease}
-#gatao-intro video{display:block;width:min(100vw,100vh);height:auto;max-height:100%;object-fit:contain}
+#gatao-intro{overflow:hidden;isolation:isolate;background:#000}
+#gatao-intro::before{content:"";position:absolute;inset:-12%;background:radial-gradient(ellipse at center,#202020 0%,#101010 42%,#000 76%);z-index:-1}
+#gatao-intro video{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;mask-image:radial-gradient(ellipse closest-side,#000 78%,#000 87%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 78%,#000 87%,transparent 100%)}
+@media (orientation:portrait){#gatao-intro video{width:100%;height:auto;aspect-ratio:1;top:50%;bottom:auto;transform:translateY(-50%);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}}
+@media (orientation:landscape){#gatao-intro video{width:auto;height:100%;aspect-ratio:1;left:50%;right:auto;transform:translateX(-50%);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}}
 #gatao-intro.closing{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#gatao-intro{display:none}}
 </style><style id="project-cover-v76">
 article.project > img.photo { display:block; width:100%; height:auto; max-height:none; min-height:0; aspect-ratio:auto; object-fit:contain; padding:0; background:transparent; justify-self:stretch; }
 </style></head>
-<body><div id="gatao-intro" aria-hidden="true"><video id="gatao-intro-video" muted playsinline autoplay preload="auto" disablepictureinpicture><source src="./abertura.mp4" type="video/mp4"></video></div>
+<body><div id="gatao-intro" aria-hidden="true"><video id="gatao-intro-video" muted playsinline autoplay preload="auto" disablepictureinpicture><source src="./abertura.mp4?v=7.8" type="video/mp4"></video></div>
 <script>
 (function(){
  const overlay=document.getElementById('gatao-intro'), video=document.getElementById('gatao-intro-video');
