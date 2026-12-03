@@ -81,7 +81,129 @@ article.project .rem-count{margin:7px 0 0;font-size:12px;color:#a9b9cb;line-heig
 article.project .projectside{grid-column:2;grid-row:2;display:flex;align-items:center;align-self:start;gap:7px;text-align:left;margin:7px 0 0}
 article.project .projectside strong{font-size:15px}article.project .projectside small{font-size:12px}
 @media(max-width:480px){article.project{grid-template-columns:minmax(0,29%) minmax(0,1fr);gap:0 9px}article.project .entryactions button{min-height:36px;padding:5px 7px}}
-</style></head>
+</style><style id="mobile-project-v89">
+@media (max-width:700px){
+article.project{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:0 9px;padding:10px;align-items:center}
+article.project > :first-child,article.project > img.photo{width:100%;height:auto;aspect-ratio:1;object-fit:contain;align-self:center;grid-row:1 / span 2}
+article.project h4{font-size:13px;line-height:1.2;margin:0 0 3px}
+article.project h4 .tag{margin:3px 0 0;font-size:10px}
+article.project .projectdata{margin:3px 0 0;font-size:10px;line-height:1.25;gap:2px 4px}
+article.project .entryactions{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+article.project .entryactions button{flex:0 0 auto;width:auto;min-width:0;min-height:30px;padding:4px 6px;font-size:11px;line-height:1.2}
+article.project .rem-count{margin:4px 0 0;font-size:11px;line-height:1.25}
+article.project .projectside{margin:4px 0 0;gap:5px;line-height:1.2}
+article.project .projectside strong{font-size:13px}article.project .projectside small{font-size:10px}
+}
+</style><style id="mobile-project-v91">
+@media(max-width:700px){
+article.project{grid-template-columns:minmax(0,35%) minmax(0,1fr);grid-template-rows:auto auto;gap:0 9px;align-items:start;position:relative;min-height:0;height:auto;align-content:start}
+article.project > img.photo:first-child{grid-column:1;grid-row:1 / span 2;position:absolute;inset:0;align-self:stretch;justify-self:stretch;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:10px}
+article.project > div:not(.projectside):not(:first-child){align-self:start;min-width:0}
+article.project .entryactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+article.project .entryactions button{width:100%;min-width:0;min-height:34px;padding:4px 2px;font-size:11px;white-space:normal}
+article.project .projectside{grid-column:2;grid-row:2;align-self:start}
+}
+</style>
+<style id="mobile-project-v92">
+@media(max-width:700px){
+article.project{grid-template-rows:min-content min-content !important;align-content:start !important;align-items:start !important;min-height:0 !important;height:auto !important;padding-bottom:10px !important;}
+article.project > img.photo:first-child{position:absolute !important;grid-column:1;grid-row:1 / 3;inset:0;width:100% !important;height:100% !important;aspect-ratio:auto !important;object-fit:cover;min-height:0 !important;}
+article.project > div:not(.projectside){align-self:start !important;margin-bottom:0 !important;min-height:0 !important;}
+article.project .projectside{align-self:start !important;margin-bottom:0 !important;padding-bottom:0 !important;min-height:0 !important;}
+}
+</style>
+<style id="foto-lateral-v93">
+@media (max-width:700px){
+  article.project {grid-template-columns:minmax(0,30%) minmax(0,1fr) !important; position:relative;}
+  article.project > .project-cover-fill {grid-column:1;grid-row:1 / 3;position:relative;align-self:stretch !important;aspect-ratio:auto !important;height:auto !important;min-width:0;min-height:0;overflow:hidden;border-radius:10px;}
+  article.project > .project-cover-fill > img.photo {position:absolute;inset:0;display:block;width:100% !important;height:100% !important;max-height:none;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:center;padding:0;}
+}
+@media (min-width:701px){article.project > .project-cover-fill {display:block;grid-column:1;grid-row:1 / span 2;align-self:center;width:100%;aspect-ratio:1;overflow:hidden;} article.project > .project-cover-fill > img.photo {width:100%;height:100%;object-fit:contain;display:block;}}
+</style>
+<style id="responsive-v94">
+/* Layout fluido: mesma hierarquia em todas as larguras. */
+.app{width:100%;min-width:0}
+article.project{grid-template-columns:minmax(0,30%) minmax(0,1fr) !important;grid-template-rows:auto auto !important;gap:0 clamp(8px,1.5vw,16px);align-items:start !important;padding:clamp(9px,1.4vw,15px) !important;min-width:0}
+article.project > .project-cover-fill{position:relative;grid-column:1;grid-row:1 / 3;align-self:stretch !important;aspect-ratio:auto !important;height:auto !important;min-height:0;min-width:0;overflow:hidden}
+article.project > .project-cover-fill > img.photo{position:absolute;inset:0;width:100% !important;height:100% !important;object-fit:cover;object-position:center;aspect-ratio:auto;max-height:none;display:block}
+article.project > div:not(.projectside):not(:first-child){min-width:0;align-self:start;overflow-wrap:anywhere}
+article.project h4{font-size:clamp(13px,1.5vw,17px);line-height:1.3}
+article.project .entryactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,.7vw,8px)}
+article.project .entryactions button{width:100%;min-width:0;min-height:44px;padding:5px 3px;font-size:clamp(11px,1.2vw,14px);white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+article.project .projectdata,article.project .rem-count{font-size:clamp(11px,1.2vw,13px);overflow-wrap:anywhere}
+article.project .projectside{grid-column:2;grid-row:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+article.project .projectside strong{font-size:clamp(14px,1.5vw,18px)}
+@media(max-width:700px){
+.app{padding:12px clamp(9px,3vw,18px) 40px}
+header{gap:8px;margin-bottom:18px;flex-wrap:wrap}.brand{gap:8px;min-width:0;flex:1 1 auto;flex-wrap:wrap}.brand > div:not(.brand-tools){min-width:0;flex:1}.brand img{width:clamp(38px,11vw,54px);height:clamp(38px,11vw,54px)}.brand h1{font-size:clamp(15px,4vw,20px)}.brand p{font-size:11px}.brand-tools{gap:4px;flex-wrap:wrap}.logo-edit{padding:6px;font-size:11px}.topright{flex-wrap:wrap;min-width:0}
+nav{gap:4px;margin-bottom:18px}nav button{min-width:0;min-height:44px}.sectionhead{gap:8px;flex-wrap:wrap}.sectionhead h3{font-size:14px}.sectionhead .btn{padding:9px 10px;font-size:13px}.filters input,.filters select{max-width:100%;min-width:0}.modal{padding:14px}.formactions{flex-wrap:wrap}.pdfrow{flex-wrap:wrap;overflow-wrap:anywhere}.entrymain{min-width:0;overflow-wrap:anywhere}
+}
+</style>
+<style id="project-proportion-v95">
+article.project{grid-template-columns:118px minmax(0,1fr) 125px !important;grid-template-rows:auto !important;align-items:center !important;gap:12px !important}
+article.project > .project-cover-fill{grid-column:1;grid-row:1;align-self:stretch !important;position:relative;min-height:0 !important;aspect-ratio:auto !important}
+article.project > .project-cover-fill > img.photo{object-fit:cover !important;position:absolute;inset:0;width:100% !important;height:100% !important}
+article.project > div:nth-child(2){grid-column:2;grid-row:1;align-self:center !important;min-width:0}
+article.project > .projectside{grid-column:3;grid-row:1;align-self:center !important;display:flex;flex-direction:column;align-items:flex-end;text-align:right;margin:0}
+article.project .entryactions{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:4px}
+article.project .entryactions button{min-width:0 !important;width:100% !important;min-height:36px;padding:4px 2px !important;white-space:nowrap;overflow-wrap:normal;font-size:clamp(10px,1.1vw,14px)}
+@media(max-width:700px){
+article.project{grid-template-columns:minmax(0,27%) minmax(0,1fr) !important;grid-template-rows:auto auto !important;gap:4px 8px !important;padding:8px !important;align-items:start !important}
+article.project > .project-cover-fill{grid-row:1 / 3;align-self:stretch !important}
+article.project > div:nth-child(2){align-self:start !important}
+article.project > .projectside{grid-column:2;grid-row:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:5px;margin:0;text-align:left}
+article.project h4{font-size:13px;margin:0 0 3px;line-height:1.2}
+article.project .projectdata,article.project .rem-count{font-size:10px;line-height:1.25;margin:4px 0 0}
+article.project .entryactions{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:3px;margin-top:5px}
+article.project .entryactions button{font-size:10px;min-height:36px;padding:2px 0 !important;white-space:normal;overflow-wrap:normal;line-height:1.1}
+article.project .entryactions button[data-reminders]{font-size:0}
+article.project .entryactions button[data-reminders]::after{content:'🔔';font-size:15px}
+article.project .projectside strong{font-size:14px}article.project .projectside small{font-size:10px}
+}
+</style>
+<style id="moto-g24-v96">
+@media (max-width:700px){
+html,body{width:100%;max-width:100%;-webkit-text-size-adjust:100%}
+.app{width:100%;padding-inline:10px;min-width:0}
+article.project{display:grid!important;grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:5px 9px!important;padding:10px!important;align-items:start!important;height:auto!important;min-height:0!important}
+article.project > .project-cover-fill{grid-column:1!important;grid-row:1 / 3!important;position:relative!important;align-self:stretch!important;justify-self:stretch!important;width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden;border-radius:10px}
+article.project > .project-cover-fill > img.photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:10px}
+article.project > div:nth-child(2){grid-column:2!important;grid-row:1!important;min-width:0;align-self:start!important}
+article.project h4{font-size:14px!important;line-height:1.25!important;margin:0 0 5px!important}
+article.project h4 .tag{font-size:10px!important;margin:3px 0 0!important}
+article.project .projectdata{font-size:11px!important;line-height:1.35!important;margin:4px 0!important;gap:3px!important}
+article.project .entryactions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin:6px 0!important}
+article.project .entryactions button{font-size:12px!important;min-height:44px!important;padding:4px 2px!important;line-height:1.15!important;white-space:normal!important;width:100%!important}
+article.project .entryactions button[data-reminders]::after{content:none!important}
+article.project .rem-count{font-size:11px!important;line-height:1.3!important;margin:5px 0 0!important}
+article.project > .projectside{grid-column:2!important;grid-row:2!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;margin:0!important;text-align:left!important}
+article.project .projectside strong{font-size:15px!important}article.project .projectside small{font-size:11px!important}
+}
+</style>
+
+<style id="compact-project-v97">
+article.project.compact-project{display:grid!important;grid-template-columns:minmax(0,30%) minmax(0,1fr)!important;grid-template-rows:auto!important;gap:12px!important;padding:12px!important;align-items:stretch!important;height:auto!important;min-height:0!important;}
+article.project.compact-project > .project-cover-fill{grid-column:1!important;grid-row:1!important;position:relative!important;align-self:stretch!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:hidden;border-radius:10px;}
+article.project.compact-project > .project-cover-fill > img.photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;background:#101621;max-height:none!important;}
+article.project.compact-project > .compact-info{grid-column:2!important;grid-row:1!important;min-width:0;align-self:start!important;}
+.compact-time{display:flex;align-items:baseline;gap:6px;margin:4px 0;color:var(--muted);font-size:12px}.compact-time strong{color:var(--cyan);font-size:17px}.compact-menu{margin:5px 0}.compact-menu summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;background:#152333;border:1px solid #2a4058;color:#c9eaff;border-radius:8px;padding:6px 12px;min-height:34px;font-size:12px}.compact-menu summary::-webkit-details-marker{display:none}.compact-menu summary::after{content:'⌄'}.compact-menu[open] summary::after{content:'⌃'}.compact-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}.compact-actions button{min-height:44px;min-width:0;width:100%;white-space:normal;font-size:12px}.compact-project .rem-count{margin:5px 0 0!important;font-size:12px!important;line-height:1.3!important}
+@media(min-width:701px){article.project.compact-project{grid-template-columns:140px minmax(0,1fr)!important}.compact-actions{grid-template-columns:repeat(4,minmax(0,1fr));max-width:650px}}
+@media(max-width:700px){article.project.compact-project{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important;gap:9px!important;padding:10px!important}.compact-project h4{font-size:14px!important}.compact-project .projectdata{font-size:12px!important}.compact-project .compact-menu summary{min-height:40px}}
+</style>
+<style id="diario-foto-responsiva">
+/* Diário: foto, data e informações na mesma linha. */
+#loglist > article.entry{display:grid!important;grid-template-columns:minmax(0,24%) minmax(0,16%) minmax(0,1fr)!important;grid-template-rows:auto!important;gap:10px!important;align-items:center!important;padding:12px!important;}
+#loglist > article.entry > .photo{grid-column:1!important;grid-row:1!important;align-self:stretch!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center;}
+#loglist > article.entry > .datebox{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;border:0;padding:0;min-width:0;}
+#loglist > article.entry > .datebox strong{font-size:22px;}
+#loglist > article.entry > .datebox span{font-size:10px;}
+#loglist > article.entry > .entrymain{grid-column:3!important;grid-row:1!important;min-width:0;overflow-wrap:anywhere;}
+#loglist .entryactions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+#loglist .entryactions .mini{flex:0 0 auto;width:auto;min-height:36px;padding:5px 8px;font-size:12px;}
+@media(min-width:701px){#loglist > article.entry{grid-template-columns:140px 75px minmax(0,1fr)!important;}}
+@media(max-width:700px){#loglist > article.entry{gap:7px!important;padding:9px!important;}#loglist .entrymain h4{font-size:14px;}#loglist .meta{font-size:12px;gap:4px 6px;}#loglist .desc{font-size:12px;margin-top:5px;}#loglist .entryactions .mini{min-height:40px;}}
+</style>
+</head>
 <body><div id="gatao-intro" aria-hidden="true"><video id="gatao-intro-video" muted playsinline autoplay preload="auto" disablepictureinpicture><source src="./abertura.mp4?v=8.4" type="video/mp4"></video></div>
 <script>
 (function(){
@@ -195,7 +317,7 @@ function logForm(id){let l=db.logs.find(x=>x.id===id)||{date:new Date().toISOStr
 <div class="formactions"><button class="btn ghost" id="cancel">Cancelar</button><button class="btn" id="saveLog">Salvar registro</button></div>`,()=>{$('#saveLog').onclick=async()=>{let subject=$('#subject').value.trim();if(!subject){alert('Informe a matéria.');return}let photo=$('#photo').cropped||l.photo;let item={...l,id:l.id||uid(),subject,date:$('#date').value||new Date().toISOString().slice(0,10),hours:Math.max(0,Number($('#hours').value)||0),minutes:Math.min(59,Math.max(0,Number($('#minutes').value)||0)),description:$('#description').value.trim(),projectId:$('#projectId').value,photo};if(id)db.logs=db.logs.map(x=>x.id===id?item:x);else db.logs.push(item);save();closeModal();renderDiary()}});bindCrop('photo',4/3)}
 function renderProjects(){let list=[...db.projects].sort((a,b)=>a.name.localeCompare(b.name));$('#view').innerHTML=`<h2>Meus projetos</h2><p class="sub">Organize cada objetivo, veja as disciplinas e acompanhe o caminho até a prova.</p><div class="sectionhead"><h3>Projetos de preparação</h3><button class="btn" id="addProject">＋ Novo projeto</button></div><div class="list">${list.length?list.map(projectCard).join(''):'<div class="empty"><b>Nenhum projeto cadastrado</b>Crie um projeto, como “Preparação PRF”, para agrupar seus estudos.</div>'}</div>`;
 $('#addProject').onclick=()=>projectForm();$$('[data-edit-project]').forEach(b=>b.onclick=()=>projectForm(b.dataset.editProject));$$('[data-view-project]').forEach(b=>b.onclick=()=>projectDetail(b.dataset.viewProject));$$('[data-del-project]').forEach(b=>b.onclick=()=>{if(confirm('Excluir o projeto? Os registros diários serão mantidos, mas ficarão sem projeto.')){db.projects=db.projects.filter(p=>p.id!==b.dataset.delProject);save();renderProjects()}})}
-function projectCard(p){let logs=db.logs.filter(l=>l.projectId===p.id),m=totalLogs(logs),subjects=new Set(logs.map(l=>l.subject)).size;return `<article class="project">${imgBlock(p.cover,'Capa do projeto')}<div><h4>${esc(p.name)} <span class="tag ${p.status==='encerrado'?'closed':''}">${p.status==='andamento'?'Em andamento':'Encerrado'}</span></h4><div class="projectdata"><span>${subjects} matérias · ${new Set(logs.map(l=>l.date)).size} dias estudados</span>${p.examDate?`<span>🎯 Prova: ${fmtDate(p.examDate)}</span>`:''}${p.classification!==undefined&&p.classification!==''?`<span>🏅 Classificação: ${esc(p.classification)}</span>`:''}</div><div class="entryactions"><button class="mini" data-view-project="${p.id}">Ver mais</button><button class="mini" data-edit-project="${p.id}">Editar</button><button class="mini" data-del-project="${p.id}">Excluir</button><button class="mini" data-reminders="${p.id}">Lembretes</button></div><p class="rem-count" data-rem-count="${esc(p.id)}">Consultando lembretes…</p></div><div class="projectside"><strong>${hours(m)}</strong><small>tempo investido</small></div></article>`}
+function projectCard(p){let logs=db.logs.filter(l=>l.projectId===p.id),m=totalLogs(logs),subjects=new Set(logs.map(l=>l.subject)).size;return `<article class="project compact-project"><div class="project-cover-fill">${imgBlock(p.cover,'Capa do projeto')}</div><div class="compact-info"><h4>${esc(p.name)} <span class="tag ${p.status==='encerrado'?'closed':''}">${p.status==='andamento'?'Em andamento':'Encerrado'}</span></h4><div class="projectdata"><span>${subjects} matérias · ${new Set(logs.map(l=>l.date)).size} dias estudados</span>${p.examDate?`<span>🎯 Prova: ${fmtDate(p.examDate)}</span>`:''}${p.classification!==undefined&&p.classification!==''?`<span>🏅 Classificação: ${esc(p.classification)}</span>`:''}</div><div class="compact-time"><strong>${hours(m)}</strong> <small>tempo investido</small></div><details class="compact-menu"><summary>Ver mais</summary><div class="compact-actions"><button class="mini" data-view-project="${p.id}">Abrir projeto</button><button class="mini" data-edit-project="${p.id}">Editar</button><button class="mini" data-del-project="${p.id}">Excluir</button><button class="mini" aria-label="Lembretes" title="Lembretes" data-reminders="${p.id}">Lembretes</button></div></details><p class="rem-count" data-rem-count="${esc(p.id)}">Consultando lembretes…</p></div></article>`}
 function projectForm(id){let p=db.projects.find(x=>x.id===id)||{name:'',status:'andamento',startDate:new Date().toISOString().slice(0,10),endDate:'',examDate:'',description:'',cover:'',pdfs:[]};openModal(id?'Editar projeto':'Novo projeto',`
 <div class="field"><label>Nome do projeto</label><input id="pname" placeholder="Ex.: Preparação PRF" value="${esc(p.name)}"></div>
 <div class="field"><label>Objetivo / descrição</label><textarea id="pdesc" placeholder="Para que você está estudando?">${esc(p.description)}</textarea></div>
