@@ -1,4 +1,4 @@
-const CACHE='gatao-cloud-v11-6-native-camera';
+const CACHE='gatao-cloud-v11-7-post-time';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('gatao-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('push',e=>e.waitUntil((async()=>{
