@@ -1,11 +1,11 @@
-const CACHE='gatao-cloud-v11-1-vibracao';
+const CACHE='gatao-cloud-v11-2-sininho';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('gatao-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('push',e=>e.waitUntil((async()=>{
  let p={};try{p=e.data?.json()||{}}catch{p={body:e.data?.text()||''}}
  const id=p.reminder||p.reminder_id||p.id;
  const body=String(p.body||'').split('\n').filter(line=>!/^toque para abrir seu lembrete\.?$/i.test(line.trim())).join('\n');
- await self.registration.showNotification(p.title||'📚 Hora de estudar!',{body,vibrate:[300,150,300,150,400],silent:false,icon:new URL('notification-round.png',self.registration.scope).href,tag:id?String(id):undefined,data:{id},actions:id?[{action:'open-reminder',title:'Ver lembrete'}]:[]});
+ await self.registration.showNotification(p.title||'📚 Hora de estudar!',{body,vibrate:[300,150,300,150,400],silent:false,icon:new URL('notification-round.png',self.registration.scope).href,badge:new URL('notification-bell.png',self.registration.scope).href,tag:id?String(id):undefined,data:{id},actions:id?[{action:'open-reminder',title:'Ver lembrete'}]:[]});
 })()));
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{
  const id=e.notification.data?.id;const url=new URL(self.registration.scope);if(id)url.searchParams.set('reminder',String(id));
