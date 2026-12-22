@@ -1,4 +1,4 @@
-const CACHE='gatao-cloud-v13-0-syllabus';
+const CACHE='gatao-cloud-v14-0-syllabus';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('gatao-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('push',e=>e.waitUntil((async()=>{

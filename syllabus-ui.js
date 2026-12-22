@@ -13,45 +13,66 @@ export function mountSyllabusModalStyles() {
   const style = document.createElement('style');
   style.id = 'syllabus-styles';
   style.textContent = `
-    .syl-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.84);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:12px}
-    .syl-modal{width:100%;max-width:880px;max-height:92vh;background:#0b1220;border:1px solid #26364c;border-radius:18px;color:#e2e8f0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px #0009}
-    .syl-header{padding:18px 20px 14px;border-bottom:1px solid #26364c;background:#0d1727}
-    .syl-header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-    .syl-header h2{margin:0;font-size:21px;color:#f8fafc}
-    .syl-project-name{display:block;margin-top:4px;color:#94a3b8;font-size:13px;overflow-wrap:anywhere}
-    .syl-overall{margin-top:15px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px}
-    .syl-overall strong{font-size:22px;color:#4ade80}
-    .syl-bar{height:10px;background:#1e293b;border-radius:999px;overflow:hidden;margin:8px 0}
+    .syl-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(2,6,23,.86);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+    .syl-modal{display:flex;flex-direction:column;width:min(880px,100%);height:min(92vh,900px);max-height:calc(100dvh - 20px);min-height:0;overflow:hidden;background:#0b1220;color:#e2e8f0;border:1px solid #26364c;border-radius:18px;box-shadow:0 24px 80px #0009;isolation:isolate}
+    .syl-modal *{box-sizing:border-box}
+    .syl-header{display:block!important;flex:0 0 auto;width:100%;margin:0!important;padding:18px 20px 14px;border-bottom:1px solid #26364c;background:#0d1727}
+    .syl-header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-width:0}
+    .syl-header-main{min-width:0;flex:1 1 auto}
+    .syl-header h2{margin:0!important;font-size:21px!important;line-height:1.25;color:#f8fafc!important;letter-spacing:normal}
+    .syl-project-name{display:block;margin-top:4px;color:#94a3b8;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+    .syl-overall{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 12px;margin-top:15px;color:#dbe5f1;font-size:14px}
+    .syl-overall strong{font-size:22px;color:#4ade80;font-weight:800}
+    .syl-bar{display:block;width:100%;height:9px;margin:8px 0;overflow:hidden;background:#1e293b;border-radius:999px}
     .syl-bar>span{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:999px;transition:width .2s ease}
-    .syl-total{color:#94a3b8;font-size:12px}
+    .syl-total{color:#94a3b8;font-size:12px;line-height:1.4}
     .syl-review{margin-top:12px;padding:9px 11px;border:1px solid #a16207;background:#42200655;color:#fde68a;border-radius:9px;font-size:12px;line-height:1.45}
-    .syl-body{padding:16px 20px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:13px;overscroll-behavior:contain}
-    .syl-subject{background:#0f172a;border:1px solid #26364c;border-radius:13px;padding:0;overflow:hidden;transition:border-color .18s ease,background .18s ease}
+    .syl-btn{-webkit-appearance:none;appearance:none;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:38px;height:auto!important;margin:0!important;padding:8px 13px!important;border:1px solid #22c55e!important;border-radius:9px!important;background:#14532d!important;color:#dcfce7!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important;text-align:center!important;white-space:nowrap;box-shadow:none!important;cursor:pointer}
+    .syl-btn.secondary{background:#1e293b!important;border-color:#475569!important;color:#e2e8f0!important}
+    .syl-body{display:flex;flex:1 1 auto;flex-direction:column;gap:10px;width:100%;min-height:0;padding:16px 20px 20px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+    .syl-subject{display:block;flex:0 0 auto;width:100%;min-width:0;margin:0!important;padding:0!important;overflow:hidden;background:#0f172a;border:1px solid #26364c;border-radius:13px;transition:border-color .18s ease,background .18s ease}
     .syl-subject.is-open{border-color:#36516b;background:#101b2d}
-    .syl-subject-toggle{display:block;width:100%;padding:14px;background:transparent;border:0;color:inherit;text-align:left;cursor:pointer}
-    .syl-subject-toggle:hover{background:#162338}
+    .syl-subject-toggle{-webkit-appearance:none!important;appearance:none!important;display:block!important;position:relative;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:13px 15px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#e2e8f0!important;font-family:inherit!important;font-size:14px!important;font-weight:400!important;line-height:1.35!important;letter-spacing:normal!important;text-align:left!important;text-transform:none!important;white-space:normal!important;box-shadow:none!important;opacity:1!important;visibility:visible!important;cursor:pointer;overflow:visible!important}
+    .syl-subject-toggle:hover{background:#162338!important}
     .syl-subject-toggle:focus-visible{outline:2px solid #4ade80;outline-offset:-3px;border-radius:12px}
-    .syl-subject-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-    .syl-subject-title{font-size:15px;font-weight:750;color:#f1f5f9;overflow-wrap:anywhere;min-width:0}
-    .syl-subject-meta{display:flex;align-items:center;gap:9px;white-space:nowrap;margin-left:auto}
-    .syl-subject-pct{font-size:13px;font-weight:800;color:#4ade80;font-variant-numeric:tabular-nums}
-    .syl-subject-count{font-size:11px;color:#94a3b8}
+    .syl-subject-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;width:100%;min-width:0}
+    .syl-subject-title{display:block!important;min-width:0;color:#f1f5f9!important;font-size:14px!important;font-weight:750!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere}
+    .syl-subject-meta{display:flex!important;align-items:center;justify-content:flex-end;flex:0 0 auto;gap:8px;min-width:0;margin:0 0 0 auto;white-space:nowrap}
+    .syl-subject-pct{color:#4ade80!important;font-size:13px!important;font-weight:800!important;font-variant-numeric:tabular-nums}
+    .syl-subject-count{color:#94a3b8!important;font-size:11px!important}
     .syl-subject-chevron{display:inline-block;color:#94a3b8;font-size:18px;line-height:1;transition:transform .18s ease}
     .syl-subject.is-open .syl-subject-chevron{transform:rotate(180deg)}
-    .syl-subject-progress{height:7px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:12px}
+    .syl-subject-progress{display:block!important;width:100%;height:6px;margin-top:10px;overflow:hidden;background:#1e293b;border-radius:999px}
     .syl-subject-progress>span{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:999px;transition:width .2s ease}
-    .syl-subject-panel{border-top:1px solid #26364c;padding:8px 14px 12px}
-    .syl-subject-panel[hidden]{display:none}
-    .syl-item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:#dbe5f1;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
-    .syl-item.child{padding-top:5px;padding-bottom:5px}
-    .syl-item input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#22c55e;cursor:pointer}
+    .syl-subject-panel{display:block;width:100%;min-width:0;padding:8px 14px 12px;border-top:1px solid #26364c}
+    .syl-subject-panel[hidden]{display:none!important}
+    .syl-item{display:flex!important;align-items:flex-start;gap:10px;width:100%;min-width:0;margin:0!important;padding:7px 0!important;color:#dbe5f1!important;font-size:13px!important;font-weight:400!important;line-height:1.5!important;text-align:left;overflow-wrap:anywhere}
+    .syl-item input{-webkit-appearance:auto!important;appearance:auto!important;display:block;flex:0 0 17px;width:17px!important;height:17px!important;min-width:17px!important;margin:2px 0 0!important;padding:0!important;border:0!important;border-radius:3px!important;background:transparent!important;box-shadow:none!important;accent-color:#22c55e;cursor:pointer}
     .syl-item input:disabled{cursor:wait;opacity:.6}
-    .syl-item.done .syl-title{color:#4ade80;text-decoration:line-through;text-decoration-thickness:1px}
-    .syl-title{min-width:0;white-space:pre-wrap}
+    .syl-item.done .syl-title{color:#4ade80!important;text-decoration:line-through;text-decoration-thickness:1px}
+    .syl-title{display:block;flex:1 1 auto;min-width:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
     .syl-empty{padding:20px;text-align:center;color:#94a3b8;background:#0f172a;border:1px dashed #334155;border-radius:12px}
-    .syl-btn{background:#14532d;color:#dcfce7;border:1px solid #22c55e;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:650;min-height:38px}
-    .syl-btn.secondary{background:#1e293b;border-color:#475569;color:#e2e8f0}
-    @media(max-width:600px){.syl-backdrop{padding:7px}.syl-modal{max-height:96vh;border-radius:14px}.syl-header{padding:14px}.syl-body{padding:12px;gap:10px}.syl-subject{padding:11px}.syl-header h2{font-size:18px}.syl-item{font-size:12px}}
+    @media(max-width:600px){
+      .syl-backdrop{padding:8px}
+      .syl-modal{width:100%;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:14px}
+      .syl-header{padding:14px 13px 12px}
+      .syl-header h2{font-size:18px!important}
+      .syl-header-top{gap:8px}
+      .syl-btn{min-height:36px;padding:7px 10px!important;font-size:13px!important}
+      .syl-overall{margin-top:12px;font-size:13px}
+      .syl-overall strong{font-size:21px}
+      .syl-body{padding:11px 10px 14px;gap:8px}
+      .syl-subject-toggle{padding:12px 11px!important}
+      .syl-subject-head{grid-template-columns:minmax(0,1fr) auto;gap:5px 8px}
+      .syl-subject-title{font-size:13px!important}
+      .syl-subject-meta{gap:6px}
+      .syl-subject-count{font-size:10px!important}
+      .syl-subject-pct{font-size:12px!important}
+      .syl-subject-progress{height:5px;margin-top:8px}
+      .syl-subject-panel{padding:7px 9px 10px}
+      .syl-item{gap:8px;padding:7px 0!important;font-size:12px!important}
+    }
+    @media(prefers-reduced-motion:reduce){.syl-subject,.syl-subject-progress>span,.syl-bar>span{transition:none}}
   `;
   document.head.appendChild(style);
 }
@@ -191,8 +212,11 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
   backdrop.className = 'syl-backdrop';
   backdrop.setAttribute('role', 'presentation');
 
+  const previousBodyOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
   const close = () => {
     document.removeEventListener('keydown', onKeyDown);
+    document.body.style.overflow = previousBodyOverflow;
     backdrop.remove();
   };
   const onKeyDown = (event) => {
@@ -215,9 +239,9 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
     return children.map((item) => {
       const completed = Boolean(item.is_completed);
       const code = item.code ? `${escapeHtml(item.code)} ` : '';
-      const margin = Math.min(depth, 6) * 19;
+      const margin = Math.min(depth, 5) * 12;
       return `
-        <label class="syl-item ${completed ? 'done' : ''}" style="margin-left:${margin}px">
+        <label class="syl-item ${depth > 0 ? 'child ' : ''}${completed ? 'done' : ''}" style="margin-left:${margin}px;max-width:calc(100% - ${margin}px)">
           <input type="checkbox" data-id="${escapeHtml(item.id)}" ${completed ? 'checked' : ''} aria-label="Marcar ${escapeHtml(item.title)} como concluído" />
           <span class="syl-title">${code}${escapeHtml(item.title)}</span>
         </label>
@@ -231,13 +255,14 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
   const openSubjects = new Set();
 
   const render = () => {
+    const previousScrollTop = backdrop.querySelector('.syl-body')?.scrollTop || 0;
     const total = safeItems.length;
     const done = safeItems.filter((item) => item.is_completed).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
 
     backdrop.innerHTML = `
       <section class="syl-modal" role="dialog" aria-modal="true" aria-labelledby="syl-modal-title">
-        <header class="syl-header">
+        <div class="syl-header">
           <div class="syl-header-top">
             <div>
               <h2 id="syl-modal-title">Conteúdo programático</h2>
@@ -252,7 +277,7 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
           <div class="syl-bar" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
           <div class="syl-total">${done} de ${total} itens concluídos</div>
           ${syllabus.extraction_status === 'needs_review' ? '<div class="syl-review">A extração foi concluída, mas precisa de conferência. Compare as disciplinas e os assuntos com o PDF original para garantir que nenhum item tenha sido omitido.</div>' : ''}
-        </header>
+        </div>
         <div class="syl-body">
           ${safeSubjects.map((subject) => {
             const subjectItems = itemsBySubject.get(subject.id) || [];
@@ -292,12 +317,19 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
       </section>
     `;
 
+    const newBody = backdrop.querySelector('.syl-body');
+    if (newBody) newBody.scrollTop = previousScrollTop;
+
     backdrop.querySelector('[data-close]').onclick = close;
     backdrop.querySelectorAll('[data-subject-toggle]').forEach((toggle) => {
       toggle.onclick = () => {
         const subjectKey = toggle.dataset.subjectToggle;
-        if (openSubjects.has(subjectKey)) openSubjects.delete(subjectKey);
-        else openSubjects.add(subjectKey);
+        if (openSubjects.has(subjectKey)) {
+          openSubjects.clear();
+        } else {
+          openSubjects.clear();
+          openSubjects.add(subjectKey);
+        }
         render();
       };
     });
