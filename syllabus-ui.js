@@ -26,10 +26,22 @@ export function mountSyllabusModalStyles() {
     .syl-total{color:#94a3b8;font-size:12px}
     .syl-review{margin-top:12px;padding:9px 11px;border:1px solid #a16207;background:#42200655;color:#fde68a;border-radius:9px;font-size:12px;line-height:1.45}
     .syl-body{padding:16px 20px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:13px;overscroll-behavior:contain}
-    .syl-subject{background:#0f172a;border:1px solid #26364c;border-radius:13px;padding:14px}
-    .syl-subject-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-    .syl-subject-title{font-size:15px;font-weight:750;color:#f1f5f9;overflow-wrap:anywhere}
-    .syl-subject-count{font-size:12px;color:#94a3b8;white-space:nowrap}
+    .syl-subject{background:#0f172a;border:1px solid #26364c;border-radius:13px;padding:0;overflow:hidden;transition:border-color .18s ease,background .18s ease}
+    .syl-subject.is-open{border-color:#36516b;background:#101b2d}
+    .syl-subject-toggle{display:block;width:100%;padding:14px;background:transparent;border:0;color:inherit;text-align:left;cursor:pointer}
+    .syl-subject-toggle:hover{background:#162338}
+    .syl-subject-toggle:focus-visible{outline:2px solid #4ade80;outline-offset:-3px;border-radius:12px}
+    .syl-subject-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+    .syl-subject-title{font-size:15px;font-weight:750;color:#f1f5f9;overflow-wrap:anywhere;min-width:0}
+    .syl-subject-meta{display:flex;align-items:center;gap:9px;white-space:nowrap;margin-left:auto}
+    .syl-subject-pct{font-size:13px;font-weight:800;color:#4ade80;font-variant-numeric:tabular-nums}
+    .syl-subject-count{font-size:11px;color:#94a3b8}
+    .syl-subject-chevron{display:inline-block;color:#94a3b8;font-size:18px;line-height:1;transition:transform .18s ease}
+    .syl-subject.is-open .syl-subject-chevron{transform:rotate(180deg)}
+    .syl-subject-progress{height:7px;background:#1e293b;border-radius:999px;overflow:hidden;margin-top:12px}
+    .syl-subject-progress>span{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);border-radius:999px;transition:width .2s ease}
+    .syl-subject-panel{border-top:1px solid #26364c;padding:8px 14px 12px}
+    .syl-subject-panel[hidden]{display:none}
     .syl-item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:#dbe5f1;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
     .syl-item.child{padding-top:5px;padding-bottom:5px}
     .syl-item input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#22c55e;cursor:pointer}
@@ -214,6 +226,10 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
     }).join('');
   };
 
+  // As matérias começam recolhidas. A seleção permanece durante as atualizações
+  // de progresso para que marcar um assunto não feche a matéria aberta.
+  const openSubjects = new Set();
+
   const render = () => {
     const total = safeItems.length;
     const done = safeItems.filter((item) => item.is_completed).length;
@@ -250,14 +266,25 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
             renderItemTree._children = childrenByParent;
             const subjectDone = subjectItems.filter((item) => item.is_completed).length;
             const subjectPct = subjectItems.length ? Math.round((subjectDone / subjectItems.length) * 100) : 0;
+            const subjectKey = String(subject.id);
+            const isOpen = openSubjects.has(subjectKey);
+            const panelId = `syl-panel-${subjectKey.replace(/[^a-zA-Z0-9_-]/g, '')}`;
             return `
-              <section class="syl-subject">
-                <div class="syl-subject-head">
-                  <span class="syl-subject-title">${escapeHtml(subject.title)}</span>
-                  <span class="syl-subject-count">${subjectPct}% · ${subjectDone}/${subjectItems.length}</span>
+              <section class="syl-subject ${isOpen ? 'is-open' : ''}">
+                <button type="button" class="syl-subject-toggle" data-subject-toggle="${escapeHtml(subjectKey)}" aria-expanded="${isOpen}" aria-controls="${panelId}">
+                  <span class="syl-subject-head">
+                    <span class="syl-subject-title">${escapeHtml(subject.title)}</span>
+                    <span class="syl-subject-meta">
+                      <span class="syl-subject-pct">${subjectPct}%</span>
+                      <span class="syl-subject-count">${subjectDone}/${subjectItems.length} concluídos</span>
+                      <span class="syl-subject-chevron" aria-hidden="true">⌄</span>
+                    </span>
+                  </span>
+                  <span class="syl-subject-progress" role="progressbar" aria-label="Progresso de ${escapeHtml(subject.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${subjectPct}"><span style="width:${subjectPct}%"></span></span>
+                </button>
+                <div class="syl-subject-panel" id="${panelId}" ${isOpen ? '' : 'hidden'}>
+                  ${renderItemTree(subjectItems)}
                 </div>
-                <div class="syl-bar" role="progressbar" aria-label="Progresso de ${escapeHtml(subject.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${subjectPct}"><span style="width:${subjectPct}%"></span></div>
-                ${renderItemTree(subjectItems)}
               </section>
             `;
           }).join('')}
@@ -266,6 +293,14 @@ export async function openSyllabusModal({ supabase, projectId, projectTitle }) {
     `;
 
     backdrop.querySelector('[data-close]').onclick = close;
+    backdrop.querySelectorAll('[data-subject-toggle]').forEach((toggle) => {
+      toggle.onclick = () => {
+        const subjectKey = toggle.dataset.subjectToggle;
+        if (openSubjects.has(subjectKey)) openSubjects.delete(subjectKey);
+        else openSubjects.add(subjectKey);
+        render();
+      };
+    });
     backdrop.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
       checkbox.onchange = async () => {
         const itemId = checkbox.dataset.id;
