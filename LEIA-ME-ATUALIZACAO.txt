@@ -1,0 +1,27 @@
+ATUALIZAÇÃO — CALENDÁRIO DE ESTUDOS | GATÃO ESTUDOS
+
+ARQUIVOS DESTA ATUALIZAÇÃO
+- index.html: versão completa atualizada da página principal.
+- sw.js: versão atualizada do service worker para renovar o cache do app.
+- study-calendar.js: lógica do calendário, preenchimento automático e detalhes por dia.
+- study-calendar.css: aparência do calendário.
+
+COMO APLICAR NO GITHUB
+1. Extraia este ZIP no computador.
+2. Abra a pasta do repositório Gat-o-estudos no GitHub.
+3. Substitua o index.html e o sw.js pelos arquivos deste pacote.
+4. Adicione study-calendar.js e study-calendar.css na raiz do repositório.
+5. Faça o commit das alterações.
+
+IMPORTANTE
+- Os quatro arquivos devem ficar na raiz do repositório, junto do index.html atual.
+- Não coloque estes arquivos dentro de outra pasta.
+- Não precisa alterar nada no Supabase, SQL, Edge Function ou Secrets.
+- Não substitua syllabus-ui.js, lembretes.js ou drive-ui.js.
+- O calendário utiliza os registros que já existem em db.logs; não cria uma nova tabela.
+- No computador, aparecem três meses lado a lado: anterior, atual e próximo.
+- No celular, deslize horizontalmente para consultar os meses.
+- O calendário permite navegar por 24 meses anteriores e 12 meses futuros; se houver registros mais antigos, o histórico se estende automaticamente.
+- Ao tocar em um dia, o app mostra o tempo e os registros daquele dia.
+
+A imagem de prévia enviada separadamente usa dados fictícios apenas para demonstrar a aparência.
